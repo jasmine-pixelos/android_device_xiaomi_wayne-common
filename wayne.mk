@@ -25,6 +25,14 @@ PRODUCT_COPY_FILES += \
 TARGET_SCREEN_HEIGHT := 2160
 TARGET_SCREEN_WIDTH := 1080
 
+# Camera: QCamera2 HAL built from source (hardware/qcom-caf/sdm660/camera),
+# with the CAF mm-camera blobs from LA.UM.9.11.r1-03900-NICOBAR.0
+PRODUCT_PACKAGES += \
+    camera.sdm660 \
+    libmmcamera_interface \
+    libmmjpeg_interface \
+    libqomx_core
+
 # Consumerir
 BOARD_HAVE_IR := true
 
