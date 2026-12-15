@@ -1,0 +1,21 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "sensors.wayne_filter",
+    vendor: true,
+    srcs: ["sensors_filter.cpp"],
+    header_libs: ["libhardware_headers"],
+    shared_libs: ["liblog"],
+    cflags: ["-Wall", "-Werror"],
+}
+
+prebuilt_etc {
+    name: "sensors_hals.conf",
+    filename: "hals.conf",
+    relative_install_path: "sensors",
+    vendor: true,
+    src: "hals.conf",
+}

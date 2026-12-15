@@ -43,6 +43,12 @@ PRODUCT_CHARACTERISTICS := nosdcard
 PRODUCT_PACKAGES += \
     wayne-common.init.device.rc
 
+# Sensors: hide the SSC device orientation sensor, so auto-rotate uses the
+# framework's accelerometer judge (hysteresis, settle time) instead
+PRODUCT_PACKAGES += \
+    sensors.wayne_filter \
+    sensors_hals.conf
+
 # USB
 PRODUCT_PACKAGES += \
     android.hardware.usb-service.qti
